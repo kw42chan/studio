@@ -104,7 +104,13 @@ export function ContactSection() {
           </div>
 
           <div className="relative mx-auto mt-12 max-w-xl rounded-2xl border border-border/20 bg-background p-6 shadow-lg sm:p-8">
-            <GlowingEffect />
+            <GlowingEffect
+              glow={true}
+              spread={30}
+              blur={1}
+              borderWidth={2}
+              disabled={false}
+            />
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
