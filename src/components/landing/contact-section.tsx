@@ -34,6 +34,7 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { GlowingEffect } from '@/components/ui/glowing-effect';
 
 const formSchema = z.object({
   firstName: z.string().min(2, 'First name must be at least 2 characters.'),
@@ -102,7 +103,8 @@ export function ContactSection() {
             </p>
           </div>
 
-          <div className="mx-auto mt-12 max-w-xl">
+          <div className="relative mx-auto mt-12 max-w-xl rounded-2xl border border-border/20 bg-background p-6 shadow-lg sm:p-8">
+            <GlowingEffect />
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
