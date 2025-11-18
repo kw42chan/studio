@@ -49,7 +49,7 @@ const prompt = ai.definePrompt({
   name: 'aiImplementationRoadmapPrompt',
   input: {schema: AIImplementationRoadmapInputSchema},
   output: {schema: AIImplementationRoadmapOutputSchema},
-  model: googleAI.model('gemini-pro'),
+  model: googleAI.model('gemini-1.5-flash-latest'),
   prompt: `You are an AI consultant who generates AI implementation roadmaps for businesses.
 
   Based on the following information provided by the user, generate a personalized AI implementation roadmap that addresses their specific challenges and interests.
