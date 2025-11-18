@@ -51,21 +51,36 @@ export function ContactSection() {
   async function onSubmit(values: FormData) {
     setIsLoading(true);
 
-    const result = await submitToWebhook(values);
+    try {
+      const result = await submitToWebhook(values);
 
-    setIsLoading(false);
-    if (result.error) {
+      if (result?.error) {
+        toast({
+          variant: 'destructive',
+          title: 'Submission Failed',
+          description: result.error,
+        });
+      } else if (result?.data?.success) {
+        toast({
+          title: 'Submission Successful!',
+          description: "We've received your request.",
+        });
+        form.reset();
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'An Unexpected Error Occurred',
+          description: 'Please try again later.',
+        });
+      }
+    } catch (error) {
       toast({
         variant: 'destructive',
-        title: 'Submission Failed',
-        description: result.error,
+        title: 'An Unexpected Error Occurred',
+        description: 'Please try again later.',
       });
-    } else if (result.data?.success) {
-      toast({
-        title: 'Submission Successful!',
-        description: "We've received your request.",
-      });
-      form.reset();
+    } finally {
+      setIsLoading(false);
     }
   }
 
