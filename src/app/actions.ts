@@ -12,7 +12,7 @@ const formSchema = z.object({
 
 export type WebhookFormInput = z.infer<typeof formSchema>;
 
-export async function submitToWebhook(input: WebhookFormInput) {
+export async function submitToWebhook(input: WebhookFormInput): Promise<{ data: { success: boolean } | null; error: string | null; }> {
   try {
     const webhookPromise = fetch('https://darwin1234.zeabur.app/webhook-test/9af7b14e-947f-41d2-9d1a-69806037dfff', {
       method: 'POST',
