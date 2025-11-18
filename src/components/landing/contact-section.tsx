@@ -26,14 +26,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 
 const formSchema = z.object({
@@ -51,7 +43,6 @@ type FormData = z.infer<typeof formSchema>;
 
 export function ContactSection() {
   const [isLoading, setIsLoading] = React.useState(false);
-  const [roadmap, setRoadmap] = React.useState<string | null>(null);
   const { toast } = useToast();
 
   const form = useForm<FormData>({
@@ -68,7 +59,6 @@ export function ContactSection() {
 
   async function onSubmit(values: FormData) {
     setIsLoading(true);
-    setRoadmap(null);
 
     const result = await submitRoadmapRequest({
       ...values,
@@ -79,11 +69,14 @@ export function ContactSection() {
     if (result.error) {
       toast({
         variant: 'destructive',
-        title: 'Error Generating Roadmap',
+        title: 'Submission Failed',
         description: result.error,
       });
-    } else if (result.data) {
-      setRoadmap(result.data.roadmap);
+    } else if (result.data?.success) {
+      toast({
+        title: 'Submission Successful!',
+        description: "We've received your request and will be in touch shortly.",
+      });
       form.reset();
     }
   }
@@ -217,7 +210,7 @@ export function ContactSection() {
                     ) : (
                       <Send className="mr-2 h-4 w-4" />
                     )}
-                    {isLoading ? 'Generating...' : 'Get My Free Roadmap'}
+                    {isLoading ? 'Submitting...' : 'Get My Free Roadmap'}
                   </Button>
                    <p className="mt-4 text-xs text-muted-foreground">
                     We respect your privacy. Your information will not be shared.
@@ -228,24 +221,6 @@ export function ContactSection() {
           </div>
         </div>
       </section>
-
-      <Dialog open={!!roadmap} onOpenChange={() => setRoadmap(null)}>
-        <DialogContent className="max-w-3xl">
-          <DialogHeader>
-            <DialogTitle className="text-2xl font-bold">
-              Your Personalized AI Implementation Roadmap
-            </DialogTitle>
-            <DialogDescription>
-              Here are the expert-recommended next steps for your AI journey.
-            </DialogDescription>
-          </DialogHeader>
-          <ScrollArea className="h-[60vh] mt-4 rounded-md border p-4">
-            <pre className="whitespace-pre-wrap text-sm font-sans">
-              {roadmap}
-            </pre>
-          </ScrollArea>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

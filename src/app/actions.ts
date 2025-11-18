@@ -1,14 +1,19 @@
 'use server';
 
-import {
-  generateAIImplementationRoadmap,
-  AIImplementationRoadmapInput,
-} from '@/ai/flows/generate-ai-implementation-roadmap';
+import { z } from 'zod';
 
-export async function submitRoadmapRequest(input: AIImplementationRoadmapInput) {
+const formSchema = z.object({
+  name: z.string(),
+  email: z.string().email(),
+  companyName: z.string().optional(),
+  questionOrRequest: z.string(),
+  serviceInterest: z.string().optional(),
+});
+
+export type WebhookFormInput = z.infer<typeof formSchema>;
+
+export async function submitRoadmapRequest(input: WebhookFormInput) {
   try {
-    // We are kicking off both async operations at once.
-    const roadmapPromise = generateAIImplementationRoadmap(input);
     const webhookPromise = fetch('https://darwin1234.zeabur.app/webhook-test/9af7b14e-947f-41d2-9d1a-69806037dfff', {
       method: 'POST',
       headers: {
@@ -17,15 +22,14 @@ export async function submitRoadmapRequest(input: AIImplementationRoadmapInput) 
       body: JSON.stringify(input),
     });
 
-    // We wait for both to complete.
-    const [roadmapResult, webhookResult] = await Promise.all([roadmapPromise, webhookPromise]);
+    const webhookResult = await webhookPromise;
 
     if (!webhookResult.ok) {
-      // If the webhook fails, we log it but don't block the user.
       console.error('Failed to send data to webhook:', webhookResult.statusText);
+      return { data: null, error: `Webhook failed: ${webhookResult.statusText}` };
     }
     
-    return { data: roadmapResult, error: null };
+    return { data: { success: true }, error: null };
 
   } catch (error) {
     console.error('Error in submitRoadmapRequest:', error);
