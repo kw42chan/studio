@@ -31,15 +31,6 @@ const features: Gallery4Item[] = [
     image: 'https://picsum.photos/seed/3/600/400',
     imageHint: 'expert consultant',
   },
-  {
-    id: 'nextjs',
-    title: 'Powered by Next.js',
-    description:
-      'Our platform is built on the latest web technologies like Next.js to deliver a fast, reliable, and seamless user experience.',
-    href: '#',
-    image: 'https://picsum.photos/seed/4/600/400',
-    imageHint: 'modern technology',
-  },
 ];
 
 export function FeaturesSection() {
