@@ -54,13 +54,22 @@ export function ContactSection() {
     try {
       const result = await submitToWebhook(values);
 
-      if (result?.error) {
+      if (!result) {
+        toast({
+          variant: 'destructive',
+          title: 'An Unexpected Error Occurred',
+          description: 'The server did not respond. Please try again later.',
+        });
+        return;
+      }
+
+      if (result.error) {
         toast({
           variant: 'destructive',
           title: 'Submission Failed',
           description: result.error,
         });
-      } else if (result?.data?.success) {
+      } else if (result.data?.success) {
         toast({
           title: 'Submission Successful!',
           description: "We've received your request.",
@@ -70,14 +79,17 @@ export function ContactSection() {
         toast({
           variant: 'destructive',
           title: 'An Unexpected Error Occurred',
-          description: 'Please try again later.',
+          description: 'The server returned an unexpected response. Please try again later.',
         });
       }
     } catch (error) {
+      console.error('Error in onSubmit:', error);
+      const errorMessage =
+        error instanceof Error ? error.message : 'An unknown error occurred.';
       toast({
         variant: 'destructive',
         title: 'An Unexpected Error Occurred',
-        description: 'Please try again later.',
+        description: errorMessage,
       });
     } finally {
       setIsLoading(false);
