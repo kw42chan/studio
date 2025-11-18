@@ -70,10 +70,7 @@ const generateAIImplementationRoadmapFlow = ai.defineFlow(
     outputSchema: AIImplementationRoadmapOutputSchema,
   },
   async input => {
-    const {output} = await ai.generate({
-      prompt: await prompt(input),
-      model: 'googleai/gemini-pro',
-    });
+    const {output} = await prompt(input);
     return output!;
   }
 );
