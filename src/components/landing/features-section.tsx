@@ -26,14 +26,27 @@ export function FeaturesSection() {
   return (
     <section className="py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
+        <div className="mx-auto max-w-2xl text-center mb-12">
+          <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">
+            Why Choose AI Leap?
+          </h2>
+          <p className="mt-4 text-muted-foreground md:text-lg">
+            We deliver tangible results through a combination of expertise, speed, and custom-tailored solutions.
+          </p>
+        </div>
         <div className="grid gap-8 md:grid-cols-3">
           {features.map((feature) => (
-            <Card key={feature.title} className="bg-card hover:shadow-lg transition-shadow duration-300">
-              <CardHeader className="flex flex-row items-center gap-4 pb-4">
-                {feature.icon}
-                <CardTitle className="text-xl font-semibold">{feature.title}</CardTitle>
+            <Card
+              key={feature.title}
+              className="bg-card text-center flex flex-col items-center p-6 hover:shadow-xl transition-shadow duration-300"
+            >
+              <CardHeader className="p-0 mb-4">
+                <div className="bg-primary/10 rounded-full p-3 inline-flex">
+                  {feature.icon}
+                </div>
               </CardHeader>
-              <CardContent>
+              <CardTitle className="text-xl font-semibold mb-2">{feature.title}</CardTitle>
+              <CardContent className="p-0">
                 <p className="text-muted-foreground">{feature.description}</p>
               </CardContent>
             </Card>
