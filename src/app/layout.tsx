@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'AI Leap Landing - AI Automation Society',
+  title: 'Karrot AI Consultancy',
   description:
     'Get your free, personalized AI Implementation Roadmap. We provide AI consulting excellence for practical, business-driven automation.',
 };

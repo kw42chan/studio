@@ -10,7 +10,7 @@ export function Footer() {
           <Logo className="h-5 w-auto" />
         </Link>
         <p className="text-sm text-muted-foreground">
-          &copy; {currentYear} AI Leap. All rights reserved.
+          &copy; {currentYear} Karrot AI Consultancy. All rights reserved.
         </p>
       </div>
     </footer>
