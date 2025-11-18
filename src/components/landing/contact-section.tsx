@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Loader2, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { submitRoadmapRequest } from '@/app/actions';
+import { submitToWebhook } from '@/app/actions';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -19,13 +19,6 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { GlowingEffect } from '@/components/ui/glowing-effect';
 
 const formSchema = z.object({
@@ -33,10 +26,9 @@ const formSchema = z.object({
   lastName: z.string().min(2, 'Last name must be at least 2 characters.'),
   email: z.string().email('Please enter a valid email address.'),
   companyName: z.string().optional(),
-  questionOrRequest: z
+  prompt: z
     .string()
     .min(10, 'Please provide more details (at least 10 characters).'),
-  serviceInterest: z.string().optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -52,18 +44,14 @@ export function ContactSection() {
       lastName: '',
       email: '',
       companyName: '',
-      questionOrRequest: '',
-      serviceInterest: 'Free Roadmap',
+      prompt: '',
     },
   });
 
   async function onSubmit(values: FormData) {
     setIsLoading(true);
 
-    const result = await submitRoadmapRequest({
-      ...values,
-      name: `${values.firstName} ${values.lastName}`,
-    });
+    const result = await submitToWebhook(values);
 
     setIsLoading(false);
     if (result.error) {
@@ -75,7 +63,7 @@ export function ContactSection() {
     } else if (result.data?.success) {
       toast({
         title: 'Submission Successful!',
-        description: "We've received your request and will be in touch shortly.",
+        description: "We've received your request.",
       });
       form.reset();
     }
@@ -87,12 +75,11 @@ export function ContactSection() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">
-              Have Questions or Ready for Your Roadmap?
+              Get Your Free AI Implementation Guide
             </h2>
             <p className="mt-4 text-muted-foreground md:text-lg">
               Fill out the form below to receive your complimentary AI
-              Implementation Roadmap or to ask our experts anything about AI
-              automation.
+              Implementation Guide.
             </p>
           </div>
 
@@ -163,39 +150,15 @@ export function ContactSection() {
                     </FormItem>
                   )}
                 />
-                 <FormField
-                  control={form.control}
-                  name="serviceInterest"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Which service are you most interested in?</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a service" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Free Roadmap">Free Roadmap</SelectItem>
-                          <SelectItem value="Custom Strategy Consultation">Custom Strategy Consultation</SelectItem>
-                          <SelectItem value="Process Automation Audit">Process Automation Audit</SelectItem>
-                          <SelectItem value="General AI Advice">General AI Advice</SelectItem>
-                          <SelectItem value="Other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
                 <FormField
                   control={form.control}
-                  name="questionOrRequest"
+                  name="prompt"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Your Question or Request</FormLabel>
+                      <FormLabel>Prompt</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="What specific challenges are you facing with AI automation or business processes?"
+                          placeholder="Describe what you want the AI to do..."
                           {...field}
                         />
                       </FormControl>
@@ -210,7 +173,7 @@ export function ContactSection() {
                     ) : (
                       <Send className="mr-2 h-4 w-4" />
                     )}
-                    {isLoading ? 'Submitting...' : 'Get My Free Roadmap'}
+                    {isLoading ? 'Submitting...' : 'Get your free AI implementation guide'}
                   </Button>
                    <p className="mt-4 text-xs text-muted-foreground">
                     We respect your privacy. Your information will not be shared.

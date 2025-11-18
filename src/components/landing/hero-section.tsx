@@ -36,12 +36,12 @@ export function HeroSection() {
           <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl">
             Get Your Free{' '}
             <span className="underline decoration-accent decoration-2 underline-offset-4">
-              AI Implementation Roadmap
+              AI Implementation Guide
             </span>
           </p>
           <div className="mt-8 flex justify-center">
             <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 focus:ring-accent">
-              <Link href="#get-roadmap">Start My Free Assessment</Link>
+              <Link href="#get-roadmap">Get your free AI implementation guide</Link>
             </Button>
           </div>
         </div>
