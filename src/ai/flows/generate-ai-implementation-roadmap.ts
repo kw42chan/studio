@@ -1,5 +1,3 @@
-// This file is machine-generated - edit with care!
-
 'use server';
 
 /**
@@ -11,13 +9,18 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 import {z} from 'genkit';
 
 const AIImplementationRoadmapInputSchema = z.object({
   name: z.string().describe('Your name.'),
   email: z.string().email().describe('Your email address.'),
   companyName: z.string().optional().describe('Your company name (optional).'),
-  questionOrRequest: z.string().describe('Your specific challenges with AI automation or business processes.'),
+  questionOrRequest: z
+    .string()
+    .describe(
+      'Your specific challenges with AI automation or business processes.'
+    ),
   serviceInterest: z
     .string()
     .optional()
@@ -46,6 +49,7 @@ const prompt = ai.definePrompt({
   name: 'aiImplementationRoadmapPrompt',
   input: {schema: AIImplementationRoadmapInputSchema},
   output: {schema: AIImplementationRoadmapOutputSchema},
+  model: googleAI.model('gemini-pro'),
   prompt: `You are an AI consultant who generates AI implementation roadmaps for businesses.
 
   Based on the following information provided by the user, generate a personalized AI implementation roadmap that addresses their specific challenges and interests.
