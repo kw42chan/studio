@@ -93,15 +93,17 @@ const Gallery4 = ({
         <Carousel
           setApi={setCarouselApi}
           opts={{
-            align: 'start',
+            align: 'center',
+            loop: true,
             breakpoints: {
               "(max-width: 768px)": {
                 dragFree: true,
+                loop: false,
               },
             },
           }}
         >
-          <CarouselContent className="ml-0 2xl:ml-[max(8rem,calc(50vw-700px))] 2xl:mr-[max(0rem,calc(50vw-700px))]">
+          <CarouselContent className="justify-center">
             {items.map((item) => (
               <CarouselItem
                 key={item.id}
