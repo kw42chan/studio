@@ -73,7 +73,27 @@ const generateAIImplementationRoadmapFlow = ai.defineFlow(
     outputSchema: AIImplementationRoadmapOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await ai.generate({
+      model: 'googleai/gemini-1.5-flash-latest',
+      prompt: `You are an AI consultant who generates AI implementation roadmaps for businesses.
+
+  Based on the following information provided by the user, generate a personalized AI implementation roadmap that addresses their specific challenges and interests.
+
+  Name: ${input.name}
+  Email: ${input.email}
+  Company Name: ${input.companyName || 'N/A'}
+  Question or Request: ${input.questionOrRequest}
+  Service Interest: ${input.serviceInterest || 'N/A'}
+
+  The roadmap should be clear, concise, and actionable, providing specific steps and recommendations for the user to follow.
+  Focus on practical, business-driven automation solutions that align with the user's needs and goals.
+  The roadmap should be formatted in markdown.
+  Do not include any introductory or concluding remarks. Just the roadmap.
+  `,
+      output: {
+        schema: AIImplementationRoadmapOutputSchema,
+      },
+    });
     return output!;
   }
 );
