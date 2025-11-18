@@ -11,6 +11,7 @@ const features: Gallery4Item[] = [
       'Tailored AI solutions designed specifically for your business needs, ensuring maximum impact and ROI.',
     href: '#',
     image: 'https://picsum.photos/seed/1/600/400',
+    imageHint: 'abstract illustration',
   },
   {
     id: 'fast-delivery',
@@ -19,6 +20,7 @@ const features: Gallery4Item[] = [
       'Receive your personalized, actionable roadmap in minutes, not weeks. Start your automation journey today.',
     href: '#',
     image: 'https://picsum.photos/seed/2/600/400',
+    imageHint: 'fast delivery',
   },
   {
     id: 'expert-guidance',
@@ -27,22 +29,16 @@ const features: Gallery4Item[] = [
       'Benefit from actionable insights and recommendations from our team of experienced AI implementation specialists.',
     href: '#',
     image: 'https://picsum.photos/seed/3/600/400',
+    imageHint: 'expert consultant',
   },
   {
     id: 'nextjs',
-    title: 'Next.js: The React Framework for Production',
+    title: 'Powered by Next.js',
     description:
-      'Explore how Next.js has become the go-to framework for building full-stack React applications, offering features like server components, file-based routing, and automatic optimization.',
+      'Our platform is built on the latest web technologies like Next.js to deliver a fast, reliable, and seamless user experience.',
     href: '#',
     image: 'https://picsum.photos/seed/4/600/400',
-  },
-  {
-    id: 'react',
-    title: 'React: Pioneering Component-Based UI',
-    description:
-      'See how React continues to shape modern web development with its component-based architecture, enabling developers to build complex user interfaces with reusable, maintainable code.',
-    href: '#',
-    image: 'https://picsum.photos/seed/5/600/400',
+    imageHint: 'modern technology',
   },
 ];
 
