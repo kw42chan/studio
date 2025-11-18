@@ -36,7 +36,7 @@ const features: Gallery4Item[] = [
 export function FeaturesSection() {
   return (
     <Gallery4
-      title="Why Choose AI Leap?"
+      title="Why Choose Karrot?"
       description="We deliver tangible results through a combination of expertise, speed, and custom-tailored solutions."
       items={features}
     />
