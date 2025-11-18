@@ -36,7 +36,8 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const formSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters.'),
+  firstName: z.string().min(2, 'First name must be at least 2 characters.'),
+  lastName: z.string().min(2, 'Last name must be at least 2 characters.'),
   email: z.string().email('Please enter a valid email address.'),
   companyName: z.string().optional(),
   questionOrRequest: z
@@ -55,7 +56,8 @@ export function ContactSection() {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       companyName: '',
       questionOrRequest: '',
@@ -67,7 +69,10 @@ export function ContactSection() {
     setIsLoading(true);
     setRoadmap(null);
 
-    const result = await submitRoadmapRequest(values);
+    const result = await submitRoadmapRequest({
+      ...values,
+      name: `${values.firstName} ${values.lastName}`,
+    });
 
     setIsLoading(false);
     if (result.error) {
@@ -106,18 +111,32 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <FormField
                     control={form.control}
-                    name="name"
+                    name="firstName"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Name</FormLabel>
+                        <FormLabel>First Name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Your Name" {...field} />
+                          <Input placeholder="Your First Name" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                   <FormField
+                    control={form.control}
+                    name="lastName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Last Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your Last Name" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                 <FormField
                     control={form.control}
                     name="email"
                     render={({ field }) => (
@@ -130,7 +149,6 @@ export function ContactSection() {
                       </FormItem>
                     )}
                   />
-                </div>
                 <FormField
                   control={form.control}
                   name="companyName"
